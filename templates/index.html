@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rice Crop Disease Detection</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7f6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:35px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#2e7d32;
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+    font-size:15px;
+}
+
+.upload-box{
+    border:2px dashed #4caf50;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+    background:#f9fff9;
+    margin-bottom:20px;
+}
+
+.upload-box input{
+    margin-top:15px;
+}
+
+.preview{
+    text-align:center;
+    margin-top:20px;
+}
+
+.preview img{
+    max-width:100%;
+    max-height:350px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.btn{
+    width:100%;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1b5e20;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:10px;
+    background:#f0f8f1;
+    border-left:5px solid #2e7d32;
+}
+
+.result h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="header">
+    <h1>🌾 Rice Crop Disease Detection</h1>
+    <p>YOLOv8 Based Intelligent Disease Detection System</p>
+</div>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+    <div class="upload-box">
+        <h3>Upload Rice Leaf Image</h3>
+        <p>Select an image to detect disease</p>
+        <input type="file" name="image" accept="image/*" required>
+    </div>
+
+    <button type="submit" class="btn">
+        Detect Disease
+    </button>
+
+</form>
+
+{% if disease %}
+
+<div class="result">
+
+    <h3>Detection Result</h3>
+
+    <p><strong>Disease:</strong> {{ disease }}</p>
+
+    {% if confidence %}
+    <p><strong>Confidence:</strong> {{ confidence }}%</p>
+    {% endif %}
+
+    <div class="preview">
+        <img src="/{{ image }}" alt="Prediction Image">
+    </div>
+
+</div>
+
+{% endif %}
+
+<div class="footer">
+    Powered by YOLOv8 | Rice Disease Detection System
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
