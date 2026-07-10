@@ -1,4 +1,4 @@
-# 🌾 Rice Crop Disease Detection using YOLOv8
+# 🌾 Rice Crop Disease Detection (YOLOv8)
 
 <p align="center">
   <b>AI-Powered Rice Leaf Disease Detection System</b>
